@@ -28,7 +28,7 @@ echo [3/4] 打 tag...
 git tag -f v1.0.0
 git push -f origin v1.0.0
 
-echo [4/4] 创建 Release 并上传二进制附件...
+echo [4/4] 创建 Release 并上传二进制/源码附件...
 where gh >nul 2>nul
 if errorlevel 1 (
   echo.
@@ -37,6 +37,8 @@ if errorlevel 1 (
   echo    - Tag: v1.0.0
   echo    - 标题: Al_16606 v1.0.0
   echo    - 把 releases\ 下的 Al_16606.exe（及可选 ffmpeg.exe/ffprobe.exe/ffplay.exe）拖入附件
+  echo    - 【重要】务必把 releases\ffmpeg-9.1-source.tar.xz 也拖入附件（GPLv3 对应源码）
+  echo    - 把 releases\SHA256SUMS.txt 一并上传
   echo    - 说明可复制 releases\RELEASE_NOTES.md
   echo.
 ) else (
@@ -45,6 +47,7 @@ if errorlevel 1 (
     "releases/ffmpeg.exe#FFmpeg 9.1 (可选)" ^
     "releases/ffprobe.exe#FFprobe 9.1 (可选)" ^
     "releases/ffplay.exe#FFplay 9.1 (可选)" ^
+    "releases/ffmpeg-9.1-source.tar.xz#FFmpeg 9.1 对应源码 (GPLv3 必需)" ^
     "releases/SHA256SUMS.txt" ^
     --title "Al_16606 v1.0.0" ^
     --notes-file "releases/RELEASE_NOTES.md"

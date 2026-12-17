@@ -15,7 +15,15 @@
 | 版权 | Copyright (c) 2000-2026 the FFmpeg developers |
 | 许可 | **GNU General Public License v3.0 or later（GPL-3.0-or-later）** |
 | 上游源码 | https://github.com/FFmpeg/FFmpeg/commit/74e4393595cf2b5857f0da925c4e0dd74ea306e5 |
-| 对应源码包 | 本仓库 `source/ffmpeg-9.1-src-74e4393595.tar.gz` + [`GYAN_BUILD_INFO/`](GYAN_BUILD_INFO/README.txt) |
+| 对应源码包 | **GitHub Releases 附件** `ffmpeg-9.1-source.tar.xz`（FFmpeg 9.1 完整源码 + 内含 `GYAN_BUILD_INFO/`），SHA-256 `b5aed2c87cc42012d9477851f404b7a309e07c2b87048334f7ab693f1036ad98` |
+| 仓库内备份 | `ffmpeg/source/ffmpeg-9.1-src-74e4393595.tar.gz` + [`GYAN_BUILD_INFO/`](GYAN_BUILD_INFO/README.txt)（内容与 Release 附件一致，双保险） |
+
+> 两个源码归档内容等价：均为 FFmpeg 9.1 源码树（commit `74e4393595`）+ `GYAN_BUILD_INFO/`
+> （实测 configure 参数、可复现构建脚本、外部库版本清单、构建者官方 README）。
+> 之所以不以 ffmpeg.org 的 vanilla 发行包充当对应源码：本二进制是 gyan.dev 的 full 构建，
+> 其配置（启用哪些外部库、静态链接、`--disable-autodetect`）与 vanilla 默认不同，
+> 用 vanilla 源码按默认参数编译不出等价二进制；构建差异全部体现在 configure 参数上，
+> 故这些参数与复现脚本一并提供，以完整满足 GPLv3 第 6 条对「构建与安装信息」的要求。
 
 随附二进制（SHA-256 见 [`checksum.txt`](checksum.txt)，与实测逐字节一致）：
 

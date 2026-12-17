@@ -18,9 +18,10 @@ DDA（ddagrab）/ WGC（Windows Graphics Capture）两条采集路径、WASAPI �
 │   ├── buildconf.txt        构建配置
 │   ├── checksum.txt         二进制 SHA-256 校验
 │   └── README.txt           gyan.dev 原始构建说明（外部库清单）
-├── releases/                发布二进制（走 GitHub Releases 附件，不进 Git）
+├── releases/                发布资产（走 GitHub Releases 附件，exe 不进 Git）
 │   ├── Al_16606.exe
 │   ├── ffmpeg.exe / ffprobe.exe / ffplay.exe
+│   ├── ffmpeg-9.1-source.tar.xz   FFmpeg 对应源码包（GPLv3 必需，含 GYAN_BUILD_INFO）
 │   ├── SHA256SUMS.txt
 │   └── RELEASE_NOTES.md
 ├── LICENSE                  GPLv3 许可证全文（默认许可）
@@ -55,5 +56,6 @@ build.bat
 
 ## Releases
 
-预编译二进制作为 **GitHub Releases** 的附件发布，不纳入 Git 仓库（见 `.gitignore`）。
-每个附件都有对应的 SHA-256 清单，见 `releases/SHA256SUMS.txt`。
+预编译二进制与 FFmpeg 对应源码包 `ffmpeg-9.1-source.tar.xz` 作为 **GitHub Releases** 附件发布，
+exe 不纳入 Git 仓库（见 `.gitignore`）；源码包在 `ffmpeg/source/` 另有一份等价归档作备份。
+每个附件的 SHA-256 清单见 `releases/SHA256SUMS.txt`。

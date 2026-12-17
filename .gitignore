@@ -6,12 +6,13 @@ venv/
 build/
 *.spec
 
-# 发布二进制：走 GitHub Releases 附件，不进 Git
-# （ffmpeg 对应源码归档保留在 ffmpeg/source/ 以满足 GPLv3）
+# 发布二进制与 Release 附件：走 GitHub Releases，不进 Git
+# （ffmpeg 对应源码归档保留在 ffmpeg/source/ 作备份，满足 GPLv3）
 *.exe
 *.dll
 *.msi
 *.7z
+releases/*.tar.xz
 
 # 日志、临时与录制产物
 *.log
