@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+build/
+*.spec
+
+# 发布二进制：走 GitHub Releases 附件，不进 Git
+# （ffmpeg 对应源码归档保留在 ffmpeg/source/ 以满足 GPLv3）
+*.exe
+*.dll
+*.msi
+*.7z
+
+# 日志、临时与录制产物
+*.log
+*.tmp
+*.mp4
+*.webm
+*.wav
+
+# 编辑器/系统
+Thumbs.db
+.DS_Store

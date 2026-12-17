@@ -1,0 +1,12 @@
+# SHA-256 校验清单 — Al_16606 发布二进制
+# 生成日期：2026-12-17
+# 校验方法（Windows PowerShell）： Get-FileHash <文件> -Algorithm SHA256
+# 校验方法（Git Bash）：           sha256sum <文件>
+
+4e7c284d7f363e9170c180e5c0095b59e82d76634a34d2dd448e972408169a7a  Al_16606.exe
+3ab4a9c404504ebff6662d6a48661db952f88ee7fb7d5949a711cad7a763b2cf  ffmpeg.exe
+ff181a5b52664aae7a9f673c3a718440706b33511e8a3e38064ff4f21f1a7bed  ffprobe.exe
+35fa7c57b0c9e7fe64991f70dff52c5a273fce47d0fc329e7820362108590700  ffplay.exe
+
+# ffmpeg 对应源码归档（随 Git 仓库提供）
+5afdabf98fc1d7cbd7ce04ce4daa682aab837c51634b545eafc656af49039b7b  ../ffmpeg/source/ffmpeg-9.1-src-74e4393595.tar.gz

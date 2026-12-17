@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 打包产物
+build/
+out/
+*.spec
+
+# 大体积二进制/下载缓存（保留在磁盘上，不进 Git）
+*.exe
+*.dll
+*.7z
+*.zip
+*.msi
+
+# 日志与临时文件
+*.log
+*.tmp
+
+# 录制产物
+*.mp4
+*.webm
+*.wav
