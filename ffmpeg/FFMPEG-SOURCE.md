@@ -100,9 +100,9 @@ https://github.com/GyanD/codexffmpeg 。
 | [`licenses/FFmpeg-CREDITS.txt`](licenses/FFmpeg-CREDITS.txt) | FFmpeg 官方署名文件 |
 | [`LICENSE`](LICENSE) | gyan.dev 构建包自带许可证说明原文（GPLv3） |
 
-**许可边界**：本项目自有代码（src/）采用仓库根目录的自定义"禁止商用 · 强制开源"许可，
+**许可边界**：本项目自有代码（src/）采用仓库根目录的 GPLv3 + 商业授权双许可（见 `COMMERCIAL.md`），
 该许可仅约束作者原创部分，不取代、不削弱 GPLv3 对 FFmpeg 二进制及其内置库的约束，
-也不对第三方组件附加限制；反之 GPLv3 允许商业使用的特性也不影响自有代码的禁商用条款。
+也不对第三方组件附加限制；本项目的商业授权亦不覆盖 FFmpeg 及其内置库的 GPLv3 义务。
 
 ## 4. 使用与再分发注意
 

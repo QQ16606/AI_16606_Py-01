@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 # =============================================================================
-# Al_16606 源码 — 禁止商业使用 · 强制开源（自定义许可，见仓库根目录 LICENSE）
+# Al_16606 源码 — GPLv3 + 商业授权双许可（见 LICENSE 与 COMMERCIAL.md）
 # Copyright (c) 2026 Al_16606 author. All rights reserved.
-# 任何商业使用均被禁止；任何使用/修改/分发（含重写或换语言实现的全部逻辑）
-# 都必须按该许可完整开源，禁止闭源，并保留本声明。
-# SPDX-License-Identifier: LicenseRef-Al_16606-NC-Copyleft
+# 默认 GPL-3.0-or-later：允许商业使用与收费；对外分发衍生作品必须以 GPLv3
+# 公开完整源码、禁止闭源。闭源商用须单独取得书面商业授权（见 COMMERCIAL.md）。
+# SPDX-License-Identifier: GPL-3.0-or-later
 # =============================================================================
 r"""Al_16606 一键打包脚本（PyInstaller onefile）。
 

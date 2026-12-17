@@ -23,7 +23,8 @@ DDA（ddagrab）/ WGC（Windows Graphics Capture）两条采集路径、WASAPI �
 │   ├── ffmpeg.exe / ffprobe.exe / ffplay.exe
 │   ├── SHA256SUMS.txt
 │   └── RELEASE_NOTES.md
-├── LICENSE                  本项目代码许可证
+├── LICENSE                  GPLv3 许可证全文（默认许可）
+├── COMMERCIAL.md            双许可说明（闭源商用需书面授权）
 └── NOTICE.md                第三方组件与许可总览
 ```
 
@@ -40,20 +41,17 @@ build.bat
 
 ## 许可（务必阅读）
 
-本项目采用**双层许可**，边界如下：
+本项目自有源码采用 **GPLv3 + 商业授权的双许可模式**，详见 [`COMMERCIAL.md`](COMMERCIAL.md)：
 
-- **本项目自有源码（src/ 及全部原创逻辑）**：自定义许可协议
-  **"禁止商业使用 · 强制开源"**，见 [`LICENSE`](LICENSE)。核心约束：
-  1. **禁止一切商业使用**——不得销售、收费提供、用于任何营利/经营活动，或作为付费产品/服务的一部分；
-  2. **强制开源**——任何使用、修改、分发行为（含以重写/换语言实现的"全部逻辑"）都必须按本协议完整开源，禁止闭源；
-  3. 必须保留署名与许可声明，违约则授权自动终止。
-- **内置 FFmpeg 及其库**：GPL-3.0-or-later，属第三方组件，**不受上述自定义许可约束**。
+- **默认 GPL-3.0-or-later**（见 [`LICENSE`](LICENSE)）：**允许商业使用与收费**；
+  但任何对外分发衍生作品（含重写/换语言实现的"全部逻辑"）都必须以 GPLv3 公开完整源码、禁止闭源。
+- **闭源商用**：如需不公开源码地用于商业产品/服务，须单独取得书面商业授权（联系方式见 `COMMERCIAL.md`）。
+- **内置 FFmpeg 及其库**：GPL-3.0-or-later，属第三方组件，**不适用上述双许可**。
   对应源码、commit、校验和、构建来源与许可全文见 [`ffmpeg/FFMPEG-SOURCE.md`](ffmpeg/FFMPEG-SOURCE.md)，
   仓库随附源码归档以满足 GPLv3 第 6 节。
 - 其它第三方依赖见 [`NOTICE.md`](NOTICE.md)。
 
-> 说明：本项目自有代码的自定义许可，不取代也不改变 FFmpeg 二进制及其内置库的 GPLv3 义务；
-> 反之，FFmpeg 的 GPLv3 允许商业使用，也不影响本项目自有代码的"禁止商用"条款。两者各管各的部分。
+> 说明：FFmpeg 及第三方库按各自原始许可证授权，本项目的商业授权不覆盖它们；两者各管各的部分。
 
 ## Releases
 
