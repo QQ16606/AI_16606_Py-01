@@ -9,7 +9,7 @@ ff181a5b52664aae7a9f673c3a718440706b33511e8a3e38064ff4f21f1a7bed  ffprobe.exe
 35fa7c57b0c9e7fe64991f70dff52c5a273fce47d0fc329e7820362108590700  ffplay.exe
 
 # ffmpeg 对应源码包（本 Release 附件，主）= FFmpeg 9.1 源码 + GYAN_BUILD_INFO/
-b5aed2c87cc42012d9477851f404b7a309e07c2b87048334f7ab693f1036ad98  ffmpeg-9.1-source.tar.xz
+2f62e05f0c85bb53684e59aa44cc5c26488bd5b4ffad7d03e2a2b4b42e671431  ffmpeg-9.1-source.tar.xz
 
 # ffmpeg 对应源码归档（Git 仓库内备份，内容与上面等价）
 5afdabf98fc1d7cbd7ce04ce4daa682aab837c51634b545eafc656af49039b7b  ../ffmpeg/source/ffmpeg-9.1-src-74e4393595.tar.gz

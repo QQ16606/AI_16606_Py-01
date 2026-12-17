@@ -15,7 +15,7 @@
 | 版权 | Copyright (c) 2000-2026 the FFmpeg developers |
 | 许可 | **GNU General Public License v3.0 or later（GPL-3.0-or-later）** |
 | 上游源码 | https://github.com/FFmpeg/FFmpeg/commit/74e4393595cf2b5857f0da925c4e0dd74ea306e5 |
-| 对应源码包 | **GitHub Releases 附件** `ffmpeg-9.1-source.tar.xz`（FFmpeg 9.1 完整源码 + 内含 `GYAN_BUILD_INFO/`），SHA-256 `b5aed2c87cc42012d9477851f404b7a309e07c2b87048334f7ab693f1036ad98` |
+| 对应源码包 | **GitHub Releases 附件** `ffmpeg-9.1-source.tar.xz`（FFmpeg 9.1 完整源码 + 内含 `GYAN_BUILD_INFO/`），SHA-256 `2f62e05f0c85bb53684e59aa44cc5c26488bd5b4ffad7d03e2a2b4b42e671431` |
 | 仓库内备份 | `ffmpeg/source/ffmpeg-9.1-src-74e4393595.tar.gz` + [`GYAN_BUILD_INFO/`](GYAN_BUILD_INFO/README.txt)（内容与 Release 附件一致，双保险） |
 
 > 两个源码归档内容等价：均为 FFmpeg 9.1 源码树（commit `74e4393595`）+ `GYAN_BUILD_INFO/`
@@ -74,29 +74,38 @@ full 构建，其 configure 与 vanilla 默认配置不同，按默认参数编�
 全部体现在 configure 参数上，故连同复现脚本一并提供。构建来源/脚本另见
 https://github.com/GyanD/codexffmpeg 。
 
-## 2. 该 ffmpeg 构建内含的 GPL 组件
+## 2. 该 ffmpeg 构建内含的第三方编码库（静态链接）
 
 以下库被静态编译进上述 ffmpeg 二进制，其源码不在 FFmpeg 源码包内，需从各自项目获取。
-版本取自 gyan.dev 官方 9.1 full_build 包的版本清单，并与本二进制的 configure 开关交叉核对
-（完整表见 [`GYAN_BUILD_INFO/GPL-LIBRARIES.txt`](GYAN_BUILD_INFO/GPL-LIBRARIES.txt)）：
+版本取自 gyan.dev 官方 9.1 full_build 包的版本清单，并与本二进制的 configure 开关交叉核对；
+许可取自各库官方 LICENSE 文件（经核实）。完整表见
+[`GYAN_BUILD_INFO/GPL-LIBRARIES.txt`](GYAN_BUILD_INFO/GPL-LIBRARIES.txt)。
+
+**GPL 系库**（其源码需随 GPLv3 分发一并提供）：
 
 | 组件 | 构建版本 | 许可 | 源码 |
 |---|---|---|---|
 | libx264 | `0.165.3223` | GPL-2.0-or-later | https://code.videolan.org/videolan/x264 |
-| libx265 | `4.3-107-g0aa41217` | GPL-2.0 | https://github.com/videolan/x265 |
-| libxvid | `1.3.7-5` | GPL-2.0-or-later | https://github.com/arthenica/xvidcore |
-| libxavs2 | `1.4` | GPL-2.0-or-later | https://github.com/cuishaopeng/xavs2 |
-| libxeve | `v0.7.1` | GPL-2.0-or-later | https://github.com/multicoreware/xeve |
-| libxevd | `v0.8.0` | GPL-2.0-or-later | https://github.com/multicoreware/xevd |
-| libvidstab | `v1.1.0-291-ge2445c4` | GPL-2.0-or-later | https://github.com/georgmartius/vid.stab |
+| libx265 | `4.3-107-g0aa41217` | GPL-2.0 | https://bitbucket.org/multicoreware/x265_git |
+| libxvid | `xvidcore 1.3.7-5` | GPL-2.0-or-later | https://github.com/arthenica/xvidcore |
+| libxavs2 | `1.4` | GPL-2.0 | https://github.com/pkuvcl/xavs2 |
+| libvidstab | `vid.stab v1.1.0-291-ge2445c4` | GPL-2.0-or-later | https://github.com/georgmartius/vid.stab |
 | librubberband | `v4.0.0-2-ge4296ac` | GPL-2.0-or-later | https://github.com/breakfastquay/rubberband |
-| librav1e | `p20250624-8-g31435de` | GPL-3.0 | https://github.com/xiph/rav1e |
-| libsvtav1 | `v4.3.0-139-gd0d5c7e01` | GPL-2.0-or-later | https://github.com/OpenVisualCloud/SVT-AV1 |
-| libsvtjpegxs | `v0.10.0-31-g2dc3564` | GPL-2.0-or-later | https://github.com/OpenVisualCloud/SVT-JPEG-XS |
 
-各库具体提交见版本后缀 `-g<commit>`。其余外部库为非 GPL 系（BSD / LGPL / Apache 等），
-不影响 GPL 义务，完整 86 项清单与版本见
+**其它静态链接的主要编码库**（BSD / Apache 系，非 GPL，按各自许可；列出便于溯源）：
+
+| 组件 | 构建版本 | 许可 | 源码 |
+|---|---|---|---|
+| librav1e | `p20250624-8-g31435de` | BSD-2-Clause | https://github.com/xiph/rav1e |
+| libsvtav1 | `v4.3.0-139-gd0d5c7e01` | BSD-3-Clause-Clear | https://github.com/AOMediaCodec/SVT-AV1 |
+| libsvtjpegxs | `v0.10.0-31-g2dc3564` | BSD-2-Clause-Patent | https://github.com/OpenVisualCloud/SVT-JPEG-XS |
+| libxeve | `v0.7.1` | BSD-2-Clause（Samsung EVC） | https://github.com/mpeg5/xeve |
+| libxevd | `v0.8.0` | BSD-2-Clause（Samsung EVC） | https://github.com/mpeg5/xevd |
+
+各库具体提交见版本后缀 `-g<commit>`。完整 86 项外部库清单与版本见
 [`GYAN_BUILD_INFO/external-libraries.txt`](GYAN_BUILD_INFO/external-libraries.txt)。
+注：上述二进制整体因 `--enable-gpl --enable-version3` 而按 GPL-3.0-or-later 分发；
+表中逐库许可仅用于标注各库源码的获取来源与其原始授权，不改变整体的 GPLv3 义务。
 
 ## 3. 许可证文本
 

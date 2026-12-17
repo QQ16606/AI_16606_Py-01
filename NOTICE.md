@@ -23,18 +23,27 @@ FFmpeg 完整构建链接的外部库（x264/x265/aom/dav1d/svt-av1/libvpx/libop
 
 版本锁定见 `src/requirements.txt`。各组件许可证：
 
-| 组件 | 许可证 |
+| 组件 | 许可证（PyPI 官方元数据核实） |
 |---|---|
-| PyQt5 / PyQt5-Qt5 / PyQt5-sip | GPL-3.0 / LGPL-3.0（Qt5 为 LGPL-3.0 或 GPL） |
+| PyQt5 | GPL-3.0 |
+| PyQt5-Qt5 | LGPL-3.0 |
+| PyQt5-sip | BSD-2-Clause |
 | numpy | BSD-3-Clause |
-| soundcard | MIT |
-| cffi / pycparser | MIT / BSD |
+| soundcard | BSD-3-Clause |
+| cffi | MIT |
+| pycparser | BSD-3-Clause |
 | windows-capture | MIT |
 | opencv-python | Apache-2.0 |
-| pyinstaller / pefile / altgraph / packaging / setuptools | GPL-2.0-or-later（仅构建/打包工具） |
-| pywin32-ctypes | MIT |
+| pyinstaller | GPL-2.0-or-later（含 bootloader 例外） |
+| pyinstaller-hooks-contrib | Apache-2.0 / GPL-2.0-or-later |
+| pefile | MIT |
+| altgraph | MIT |
+| packaging | Apache-2.0 OR BSD-2-Clause |
+| setuptools | MIT |
+| pywin32-ctypes | BSD-3-Clause |
 
-各组件保留其原始许可证与署名；以实际安装包的 LICENSE 文件为准。
+> 上述许可取自各包 PyPI 官方元数据（2026-12-17 核实），仅构建/运行期由 pip 安装，
+> 不随发布二进制捆绑源码；以实际安装包的 LICENSE 文件为准。
 
 ---
 

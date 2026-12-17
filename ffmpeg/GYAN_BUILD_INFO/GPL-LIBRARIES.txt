@@ -1,37 +1,36 @@
-# 静态链接进 ffmpeg 9.1-full_build 的 GPL 系库
+# 静态链接进 ffmpeg 9.1-full_build 的主要第三方编码库
 # 版本取自 gyan.dev 官方 9.1 full_build 包的 README.txt
 # （release-full external libraries' versions，见同目录 external-libraries.txt），
 # 并与本发布二进制的 configure 开关（见 configure.txt）交叉核对。
+# 许可取自各库官方 LICENSE / COPYING 文件，已逐库核实。
 #
 # 格式：库名 | 构建版本 | 许可 | 源码地址
 
+## 一、GPL 系库（源码须随 GPLv3 分发一并提供）
 libx264        | 0.165.3223                   | GPL-2.0-or-later | https://code.videolan.org/videolan/x264
 libx265        | 4.3-107-g0aa41217            | GPL-2.0          | https://bitbucket.org/multicoreware/x265_git  (https://github.com/videolan/x265)
-libxvid        | xvidcore 1.3.7-5             | GPL-2.0-or-later | https://labs.xvid.com/  (https://github.com/arthenica/xvidcore)
-libxavs2       | 1.4                          | GPL-2.0-or-later | https://github.com/cuishaopeng/xavs2
-libxeve        | v0.7.1                       | GPL-2.0-or-later | https://github.com/multicoreware/xeve
-libxevd        | v0.8.0                       | GPL-2.0-or-later | https://github.com/multicoreware/xevd
+libxvid        | xvidcore 1.3.7-5             | GPL-2.0-or-later | https://github.com/arthenica/xvidcore
+libxavs2       | 1.4                          | GPL-2.0          | https://github.com/pkuvcl/xavs2
 libvidstab     | vid.stab v1.1.0-291-ge2445c4 | GPL-2.0-or-later | https://github.com/georgmartius/vid.stab
 librubberband  | v4.0.0-2-ge4296ac            | GPL-2.0-or-later | https://github.com/breakfastquay/rubberband
-librav1e       | p20250624-8-g31435de         | GPL-3.0          | https://github.com/xiph/rav1e
-libsvtav1      | v4.3.0-139-gd0d5c7e01        | GPL-2.0-or-later | https://github.com/OpenVisualCloud/SVT-AV1
-libsvtjpegxs   | v0.10.0-31-g2dc3564          | GPL-2.0-or-later | https://github.com/OpenVisualCloud/SVT-JPEG-XS
+
+## 二、其它静态链接的主要编码库（BSD / Apache 系，非 GPL，按各自许可）
+librav1e       | p20250624-8-g31435de         | BSD-2-Clause        | https://github.com/xiph/rav1e
+libsvtav1      | v4.3.0-139-gd0d5c7e01        | BSD-3-Clause-Clear  | https://github.com/AOMediaCodec/SVT-AV1
+libsvtjpegxs   | v0.10.0-31-g2dc3564          | BSD-2-Clause-Patent | https://github.com/OpenVisualCloud/SVT-JPEG-XS
+libxeve        | v0.7.1                       | BSD-2-Clause        | https://github.com/mpeg5/xeve  (Samsung EVC, COPYING)
+libxevd        | v0.8.0                       | BSD-2-Clause        | https://github.com/mpeg5/xevd  (Samsung EVC, COPYING)
 
 # 说明：
 # - 上述库以静态方式编入 ffmpeg.exe / ffprobe.exe / ffplay.exe，其源码不在 FFmpeg 源码树内，
 #   需从各自项目地址获取；各库具体提交见版本后缀（-g<commit>）。
-# - x265 采用 GPL-2.0，本 ffmpeg 整体以 GPL-3.0-or-later 兼容分发。
-# - libxevd 为解码库，随 xeve 一同构建，故一并列出。
+# - 本 ffmpeg 二进制整体因 --enable-gpl --enable-version3 按 GPL-3.0-or-later 分发；
+#   上表逐库许可仅标注各库源码来源与原始授权，不改变整体 GPLv3 义务。
+# - 核实记录（2026-12-17）：rav1e=BSD-2-Clause、SVT-AV1=BSD-3-Clause-Clear、
+#   SVT-JPEG-XS=BSD-2-Clause-Patent、xeve/xevd=Samsung BSD-2-Clause（COPYING）、
+#   xavs2=GPL-2.0（pkuvcl/xavs2）。早期版本曾将部分 BSD 库误标为 GPL，已更正。
 #
-# 同构建中其余外部库（非 GPL 系，不影响 GPL 义务，仅备查）：
-#   libaom v3.15.3-196 (BSD-2-Clause + 专利条款)
-#   libvpx v1.17.0-100 (BSD-3-Clause)
-#   libvmaf v3.2.1-71 (BSD-2-Clause + 专利条款)
-#   libtheora v1.2.0alpha1-224 (BSD-3-Clause)
-#   libvorbis / libopus / libspeex (BSD-3-Clause)
-#   libwebp v1.6.0-398 (BSD-3-Clause)
-#   lame 4.0-1 (LGPL-2.1)
-#   opencore-amr 0.1.6-1 / vo-amrwbenc v0.1.3-7 (Apache-2.0)
-#   gsm 1.0.24-1 (MIT 类)
-#   zimg 3.0.6 (WTFPL / BSD-2-Clause 双许可)
-#   完整清单见同目录 external-libraries.txt
+# 同构建中其余外部库（完整 86 项清单见同目录 external-libraries.txt，均为非 GPL 系）：
+#   libaom / libvpx / libvmaf / libdav1d / libtheora / libvorbis / libopus / libspeex
+#   libwebp / libjxl / libopenjpeg / lame / opencore-amr / vo-amrwbenc / gsm / zimg 等
+#   —— BSD / Apache / LGPL / MIT 等，不影响 GPL 义务。
