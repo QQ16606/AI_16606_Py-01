@@ -58,12 +58,17 @@ FFmpeg 完整构建链接了 100+ 个外部库（x264/x265/aom/dav1d/svt-av1/vpx
 | [`licenses/LGPL-2.1.txt`](licenses/LGPL-2.1.txt) | GNU LGPL v2.1 全文 |
 | [`licenses/LGPL-3.0.txt`](licenses/LGPL-3.0.txt) | GNU LGPL v3 全文 |
 | [`licenses/FFmpeg-CREDITS.txt`](licenses/FFmpeg-CREDITS.txt) | FFmpeg 官方署名文件 |
-| [`LICENSE`](LICENSE) | gyan.dev 构建包自带许可证说明原文 |
+| [`LICENSE`](LICENSE) | gyan.dev 构建包自带许可证说明原文（GPLv3） |
 
-**本项目自身的代码许可证不取代、不削弱上述 GPLv3 对 FFmpeg 二进制及其内置库的约束。**
+**许可边界**：本项目自有代码（src/）采用仓库根目录的自定义"禁止商用 · 强制开源"许可，
+该许可仅约束作者原创部分，**不取代、不削弱 GPLv3 对上述 FFmpeg 二进制及其内置库的约束**，
+也不对第三方组件附加任何限制；反之，GPLv3 允许商业使用的特性也不影响自有代码的禁商用条款。
 
 ## 5. 使用与再分发注意
 
-1. 本程序通过子进程调用 `ffmpeg.exe`，未与其链接；但发布包将二者一并分发，故须遵守本声明。
+1. 本程序在打包时将本目录的 ffmpeg 二进制一并内置进 `Al_16606.exe`，运行时调起；发布包同时
+   随附独立的 ffmpeg/ffprobe/ffplay，故这些二进制的分发须遵守本声明与 GPLv3。
 2. 若替换二进制，必须同步更新本文件的版本号、commit、SHA-256 与构建配置，再行发布。
-3. 本声明基于 2026-12-17 随仓库打包时的实测值编写。
+3. 本声明所有数据（版本、commit、校验和、外部库清单、许可文本）均取自本仓库随附的原生文件：
+   `buildconf.txt`、`checksum.txt`、`version.txt`、`README.txt` 及 FFmpeg 源码归档。
+4. 本声明基于 2026-12-17 随仓库打包时的实测值编写。
