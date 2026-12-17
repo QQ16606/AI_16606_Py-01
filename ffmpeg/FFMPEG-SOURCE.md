@@ -16,10 +16,15 @@
 | 许可 | **GNU General Public License v3.0 or later（GPL-3.0-or-later）** |
 | 上游源码 | https://github.com/FFmpeg/FFmpeg/commit/74e4393595cf2b5857f0da925c4e0dd74ea306e5 |
 | 对应源码包 | **GitHub Releases 附件** `ffmpeg-9.1-source.tar.xz`（FFmpeg 9.1 完整源码 + 内含 `GYAN_BUILD_INFO/`），SHA-256 `2f62e05f0c85bb53684e59aa44cc5c26488bd5b4ffad7d03e2a2b4b42e671431` |
-| 仓库内备份 | `ffmpeg/source/ffmpeg-9.1-src-74e4393595.tar.gz` + [`GYAN_BUILD_INFO/`](GYAN_BUILD_INFO/README.txt)（内容与 Release 附件一致，双保险） |
+| 仓库内备份 | `ffmpeg/source/ffmpeg-9.1-src-74e4393595.tar.gz`（同一 commit `74e4393595` 的完整源码树，源码部分与 Release 附件一致；**不含** `GYAN_BUILD_INFO/`）。构建信息另由仓库内 [`GYAN_BUILD_INFO/`](GYAN_BUILD_INFO/README.txt) 单独提供 |
 
-> 两个源码归档内容等价：均为 FFmpeg 9.1 源码树（commit `74e4393595`）+ `GYAN_BUILD_INFO/`
-> （实测 configure 参数、可复现构建脚本、外部库版本清单、构建者官方 README）。
+> 两份源码归档的 **FFmpeg 源码部分等价**：同为 FFmpeg 9.1 源码树（commit `74e4393595`），
+> 逐文件核对一致，仅顶层目录名不同（`ffmpeg-9.1/` 与 `FFmpeg-74e4393595/`）。
+> 区别仅在于 **构建信息 `GYAN_BUILD_INFO/` 只打包进 Release 的 `ffmpeg-9.1-source.tar.xz` 附件**，
+> 仓库内的 `.tar.gz` 备份并不含该目录；这部分改由仓库内单独 track 的
+> [`GYAN_BUILD_INFO/`](GYAN_BUILD_INFO/README.txt) 提供（实测 configure 参数、可复现构建脚本、
+> 外部库版本清单、构建者官方 README）。三者合起来完整覆盖 GPLv3 第 6 条要求的
+> 「对应源码 + 构建与安装信息」。
 > 之所以不以 ffmpeg.org 的 vanilla 发行包充当对应源码：本二进制是 gyan.dev 的 full 构建，
 > 其配置（启用哪些外部库、静态链接、`--disable-autodetect`）与 vanilla 默认不同，
 > 用 vanilla 源码按默认参数编译不出等价二进制；构建差异全部体现在 configure 参数上，
@@ -65,9 +70,12 @@ configuration: --enable-gpl --enable-version3 --enable-static --disable-w32threa
 ```
 
 由于该构建启用了 `--enable-gpl`，此 ffmpeg 二进制整体受 GPL-3.0-or-later 约束。
-按 GPL-3.0 第 6 条，分发本程序二进制时已同时提供其对应源码：即 `source/` 内的 FFmpeg
-源码归档，加上 [`GYAN_BUILD_INFO/`](GYAN_BUILD_INFO/README.txt)（实测 configure 参数、
+按 GPL-3.0 第 6 条，分发本程序二进制时已同时提供其对应源码，由以下三部分构成：
+① Release 附件 `ffmpeg-9.1-source.tar.xz`（完整源码树，内含 `GYAN_BUILD_INFO/`）；
+② 仓库内 `source/ffmpeg-9.1-src-74e4393595.tar.gz`（同一 commit 的源码备份，不含构建信息）；
+③ 仓库内单独 track 的 [`GYAN_BUILD_INFO/`](GYAN_BUILD_INFO/README.txt)（实测 configure 参数、
 可复现构建脚本、外部库版本清单、构建方官方 README）。
+②与③的源码部分逐文件等价，构建信息以①与③为准。
 
 ffmpeg.org 的 vanilla `ffmpeg-9.1` 源码**不能单独充当**对应源码：本程序用的是 gyan.dev 的
 full 构建，其 configure 与 vanilla 默认配置不同，按默认参数编译不出等价二进制；构建方差异
